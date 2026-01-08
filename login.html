@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 / 회원가입</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="login-box">
+            <h2>로그인</h2>
+            <input type="email" id="login-email" placeholder="이메일">
+            <input type="password" id="login-password" placeholder="비밀번호">
+            <button onclick="login()">로그인</button>
+            <button class="toggle-btn" onclick="toggleForm()">회원가입 하러가기</button>
+        </div>
+
+        <div id="signup-box" class="hidden">
+            <h2>회원가입</h2>
+            <input type="email" id="signup-email" placeholder="이메일">
+            <input type="password" id="signup-password" placeholder="비밀번호">
+            <input type="text" id="signup-nickname" placeholder="닉네임">
+            <button onclick="signup()">회원가입</button>
+            <button class="toggle-btn" onclick="toggleForm()">로그인 하러가기</button>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

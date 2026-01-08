@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <script type="text/javascript"
+        src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=895e40bcc2eca6fbc49b9a2a975b3711&libraries=services,clusterer,drawing"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나만의 맛집 지도</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>🗺️ 맛집 지도</h1>
+        <div id="auth-btn-box"></div>
+        <button id="register-btn" onclick="openRegisterModal()" style="display:none;">맛집 등록하기</button>
+    </div>
+
+    <div class="container">
+        <div id="map" style="width: 100%; height: 400px;"></div>
+
+        <div id="info-panel" class="panel hidden">
+            <button onclick="closePanel()" style="float:right;">X</button>
+            <h2 id="panel-name">가게 이름</h2>
+            <p id="panel-avg">⭐ 0.0</p>
+            <p id="panel-address">주소</p>
+
+            <button onclick="openReviewModal()"
+                style="width:100%; background-color:#10b981; color:white; border:none; padding:10px; cursor:pointer;">
+                ✏️ 이 맛집 리뷰 쓰기
+            </button>
+
+            <hr>
+            <h3>리뷰 목록</h3>
+            <div id="review-list"></div>
+        </div>
+
+        <div id="review-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>리뷰 작성</h3>
+                <input type="hidden" id="review-store-id">
+
+                <label>평점:</label>
+                <select id="review-rating" style="width:100%;">
+                    <option value="5">⭐⭐⭐⭐⭐ (5점)</option>
+                    <option value="4">⭐⭐⭐⭐ (4점)</option>
+                    <option value="3">⭐⭐⭐ (3점)</option>
+                    <option value="2">⭐⭐ (2점)</option>
+                    <option value="1">⭐ (1점)</option>
+                </select>
+
+                <textarea id="review-comment" placeholder="솔직한 후기를 남겨주세요!" style="width:100%; height:80px; margin-top:10px; margin-bottom:10px;"></textarea>
+            </div>
+            <div>
+                <button onclick="submitReview()" style="background-color:#3b82f6; color:white;">등록</button>
+                <button onclick="closeReviewModal()" style="background: #ccc;">취소</button>
+            </div>
+        </div>
+
+        <div id="register-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>맛집 등록</h3>
+                <input type="text" id="store-name" placeholder="가게 이름">
+                <input type="text" id="store-category" placeholder="카테고리 (예: 한식)">
+                <input type="text" id="store-address" placeholder="주소 (예: 서울 강남구 ...)">
+                <div style="margin-top:10px;">
+                    <button onclick="submitStore()">등록</button>
+                    <button onclick="closeRegisterModal()" style="background:#ccc;">취소</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

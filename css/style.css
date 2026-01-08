@@ -1,0 +1,166 @@
+/* style.css */
+/* ... 기존 스타일 ... */
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 500px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    color: #495057;
+}
+
+.navbar {
+    text-align: center;
+    padding: 20px;
+}
+
+#auth-btn-box button {
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+body {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.toggle-btn {
+    background: none;
+    color: #3b82f6;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    width: auto;
+    font-size: 0.9rem;
+}
+
+/* 사이드 패널 (리뷰 보기) */
+.panel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 300px;
+    height: 90%;
+    background: white;
+    z-index: 10;
+    /* 지도보다 위에 뜨도록 */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    /* 내용 많으면 스크롤 */
+}
+
+/* 모달 (맛집 등록) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 리뷰 아이템 스타일 */
+.review-item {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.review-writer {
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.review-rating {
+    color: #f59e0b;
+}
+
+/* 위치 표시 점 스타일 */
+.my-location-circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    /* 원형 */
+    background-color: #4285F4;
+    /* 구글/카카오맵 특유의 파란색 */
+    border: 2px solid white;
+    /* 흰색 테두리 */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    /* 그림자 효과 */
+
+    /* (선택사항) 퍼지는 애니메이션 효과를 위한 설정 */
+    position: relative;
+}
+
+/* (선택사항) 주변으로 퍼지는 파동 효과 */
+.my-location-circle::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 50%;
+    background-color: #4285F4;
+    opacity: 0.5;
+    z-index: -1;
+    animation: pulse 2s infinite ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
